@@ -1,2 +1,8 @@
 # ninja log v6
-6	18	7923530509725801	clean	8c45b54705a541e8
+4	15	7924295519019612	clean	8c45b54705a541e8
+24	430	7924295519442549	CMakeFiles/MoteurG5_AudioInput.dir/src/InputManager.cpp.obj	5a0d10523757066c
+19	796	7924295519400018	CMakeFiles/MoteurG5_AudioInput.dir/src/AudioManager.cpp.obj	e96de89f93c243e5
+25	40	7924296105553113	clean	8c45b54705a541e8
+26	430	7924296106079385	CMakeFiles/MoteurG5_AudioInput.dir/src/InputManager.cpp.obj	5a0d10523757066c
+15	541	7924296105969696	CMakeFiles/MoteurG5_AudioInput.dir/src/main.cpp.obj	b6d76e2366c2925d
+21	786	7924296106024529	CMakeFiles/MoteurG5_AudioInput.dir/src/AudioManager.cpp.obj	e96de89f93c243e5
