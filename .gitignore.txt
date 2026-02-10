@@ -1,0 +1,12 @@
+# Visual Studio
+.vs
+out
+build
+.user
+.sln
+.vcxproj
+
+# Fichiers temporaires CMake
+CMakeCache.txt
+CMakeFiles
+CMakeSettings.json

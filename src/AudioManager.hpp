@@ -12,12 +12,9 @@ namespace FMOD {
 
 class AudioManager {
 public:
-    AudioManager();
-    ~AudioManager();
 
     void init();
     void update();
-    void shutdown();
 
     // Une fonction simple pour tes collègues
     void play2DSound(const std::string& path);

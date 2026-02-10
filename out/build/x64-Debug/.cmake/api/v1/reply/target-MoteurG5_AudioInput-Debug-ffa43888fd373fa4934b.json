@@ -29,19 +29,19 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 10,
+				"line" : 12,
 				"parent" : 0
 			},
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 25,
+				"line" : 27,
 				"parent" : 0
 			},
 			{
 				"command" : 2,
 				"file" : 0,
-				"line" : 19,
+				"line" : 21,
 				"parent" : 0
 			}
 		]
@@ -59,11 +59,11 @@
 			[
 				{
 					"backtrace" : 3,
-					"path" : "C:/Users/Antoine/Documents/GitHub/MoteurAudio/external/fmod/include"
+					"path" : "C:/Users/acossardeaux/Documents/GitHub/MoteurAudio/external/fmod/include"
 				},
 				{
 					"backtrace" : 3,
-					"path" : "C:/Users/Antoine/Documents/GitHub/MoteurAudio/external/glfw/include"
+					"path" : "C:/Users/acossardeaux/Documents/GitHub/MoteurAudio/external/glfw/include"
 				}
 			],
 			"language" : "CXX",
@@ -93,22 +93,67 @@
 				"role" : "flags"
 			},
 			{
-				"fragment" : "/machine:x64 /debug /INCREMENTAL /subsystem:console",
+				"fragment" : "/machine:x64 /debug /INCREMENTAL /subsystem:console /NODEFAULTLIB:LIBCMT /NODEFAULTLIB:MSVCRT",
 				"role" : "flags"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "C:\\Users\\Antoine\\Documents\\GitHub\\MoteurAudio\\external\\fmod\\lib\\fmod_vc.lib",
+				"fragment" : "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\external\\fmod\\lib\\fmod_vc.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 2,
-				"fragment" : "C:\\Users\\Antoine\\Documents\\GitHub\\MoteurAudio\\external\\glfw\\lib\\glfw3.lib",
+				"fragment" : "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\external\\glfw\\lib\\glfw3.lib",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 2,
 				"fragment" : "opengl32.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "user32.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "gdi32.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "shell32.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "vcruntime.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "msvcrt.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "msvcrtd.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "vcruntimed.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "ucrtd.lib",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "legacy_stdio_definitions.lib",
 				"role" : "libraries"
 			},
 			{
