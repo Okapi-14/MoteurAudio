@@ -29,3 +29,5 @@
 281	676	7925309091609243	CMakeFiles/MoteurG5_AudioInput.dir/external/imgui/imgui_widgets.cpp.obj	193ef478746dfb58
 274	846	7925309091546303	CMakeFiles/MoteurG5_AudioInput.dir/external/imgui/imgui.cpp.obj	43176f393a3e9474
 846	1106	7925309097264395	MoteurG5_AudioInput.exe	5fa0e20707123ed3
+5	608	7925313054367375	CMakeFiles/MoteurG5_AudioInput.dir/src/Core.cpp.obj	f742c34a0f85ffb7
+609	830	7925313060403251	MoteurG5_AudioInput.exe	5fa0e20707123ed3
