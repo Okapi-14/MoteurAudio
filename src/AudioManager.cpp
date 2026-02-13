@@ -13,9 +13,15 @@ void AudioManager::init() {
     }
 }
 
+void AudioManager::setMasterVolume(float volume) {
+    FMOD::ChannelGroup* masterGroup;
+    if (fmodSystem->getMasterChannelGroup(&masterGroup) == FMOD_OK) {
+        masterGroup->setVolume(volume);
+    }
+}
+
 void AudioManager::play2DSound(const std::string& path) {
     FMOD::Sound* sound;
-    // On charge le son en mode "compressé" (FMOD_DEFAULT)
     fmodSystem->createSound(path.c_str(), FMOD_DEFAULT, nullptr, &sound);
     fmodSystem->playSound(sound, nullptr, false, nullptr);
 }

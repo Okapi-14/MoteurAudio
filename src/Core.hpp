@@ -9,11 +9,10 @@ public:
     void run();
     void cleanup();
 
-    // Accesseur pour que les collègues puissent utiliser le son partout
     static AudioManager& getAudio() { return instance->audio; }
 
 private:
-    static Core* instance; // Pour le callback
+    static Core* instance;
     GLFWwindow* window = nullptr;
     AudioManager audio;
 

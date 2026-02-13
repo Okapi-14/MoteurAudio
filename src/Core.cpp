@@ -14,21 +14,21 @@ bool Core::init(int width, int height, const char* title) {
     window = glfwCreateWindow(width, height, title, NULL, NULL);
     if (!window) return false;
 
+    // --- ÉTAPE CRUCIALE POUR OPENGL ---
+    glfwMakeContextCurrent(window);
+    glfwSwapInterval(1); // Active la V-Sync pour éviter que le CPU ne chauffe à 100%
+    // ----------------------------------
+
     glfwSetKeyCallback(window, key_callback);
     audio.init();
 
+    // Initialisation ImGui (UNE SEULE FOIS ICI)
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGui_ImplGlfw_InitForOpenGL(window, true);
+    ImGui_ImplOpenGL3_Init("#version 130");
 
-    // On passe NULL ici pour dire à ImGui d'utiliser le loader par défaut de Windows
-    // Si ça plante encore, essaie "#version 130"
-    if (!ImGui_ImplOpenGL3_Init(NULL)) {
-        std::cerr << "Erreur ImGui OpenGL Init" << std::endl;
-        return false;
-
-        return true;
-    }
+    return true; // Ne pas oublier de retourner true à la fin !
 }
 
 void Core::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
@@ -36,53 +36,82 @@ void Core::key_callback(GLFWwindow* window, int key, int scancode, int action, i
 }
 
 void Core::run() {
-    bool soundPlayed = false;
-    // INITIALISATION IMGUI
-    IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
-    ImGui_ImplGlfw_InitForOpenGL(window, true);
-    ImGui_ImplOpenGL3_Init("#version 130");
+    // 1. Activer le Docking dans les options (à faire une seule fois, ici ou dans init)
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable; // Optionnel : permet de sortir les fenêtres de l'appli
+
+    float vol = 1.0f;
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
 
-        // --- SECTION TEST (A remplacer par la logique de jeu plus tard) ---
-        if (InputManager::isKeyPressed(GLFW_KEY_SPACE)) {
-            if (!soundPlayed) {
-                audio.play2DSound("assets/sounds/test.wav");
-                soundPlayed = true;
-                std::cout << "Lecture du son via Engine!" << std::endl;
-            }
-        }
-        else {
-            soundPlayed = false;
-        }
-        // -----------------------------------------------------------------
-        // NOUVELLE FRAME
+        // --- NOUVELLE FRAME ---
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        // TA FENÊTRE DE TEST
-        ImGui::Begin("Audio Control Panel");
-        if (ImGui::Button("Play Test Sound")) {
+        // 2. Création du DockSpace qui couvre toute la fenêtre GLFW
+        // Cette fonction crée automatiquement un "parent" pour toutes tes fenêtres
+        ImGui::DockSpaceOverViewport(0, ImGui::GetMainViewport());
+
+        // 3. Barre de Menu (Style Unreal)
+        if (ImGui::BeginMainMenuBar()) {
+            if (ImGui::BeginMenu("File")) {
+                if (ImGui::MenuItem("Exit")) glfwSetWindowShouldClose(window, true);
+                ImGui::EndMenu();
+            }
+            if (ImGui::BeginMenu("Window")) {
+                ImGui::MenuItem("Audio Control", NULL, true);
+                ImGui::MenuItem("World Outliner", NULL, true);
+                ImGui::EndMenu();
+            }
+            ImGui::EndMainMenuBar();
+        }
+
+        // 4. Fenêtre "Details" (Ancrable)
+        ImGui::Begin("Details");
+        ImGui::Text("Audio Settings");
+        ImGui::Separator();
+        if (ImGui::SliderFloat("Master Volume", &vol, 0.0f, 1.0f)) {
+            audio.setMasterVolume(vol);
+        }
+        if (ImGui::Button("Play Test Sound", ImVec2(ImGui::GetContentRegionAvail().x, 30))) {
             audio.play2DSound("assets/sounds/test.wav");
         }
         ImGui::End();
 
-        // RENDU
+        // 5. Fenêtre "World Outliner" (Ancrable)
+        ImGui::Begin("World Outliner");
+        if (ImGui::TreeNode("Scene")) {
+            ImGui::BulletText("Main Camera");
+            ImGui::BulletText("Directional Light");
+            ImGui::TreePop();
+        }
+        ImGui::End();
+
+        // --- RENDU ---
         ImGui::Render();
-        // NOTE: Si tu n'as pas de moteur de rendu, ImGui a besoin de vider l'écran
-        // Tu peux ajouter #include <GL/gl.h> et utiliser glClear(0x00004000);
+
+        int display_w, display_h;
+        glfwGetFramebufferSize(window, &display_w, &display_h);
+        glViewport(0, 0, display_w, display_h);
+        glClearColor(0.06f, 0.06f, 0.06f, 1.0f); // Très sombre comme Unreal
+        glClear(GL_COLOR_BUFFER_BIT);
+
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+        // Nécessaire si ViewportsEnable est actif (permet de bouger les fenêtres hors de la zone principale)
+        if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
+            GLFWwindow* backup_current_context = glfwGetCurrentContext();
+            ImGui::UpdatePlatformWindows();
+            ImGui::RenderPlatformWindowsDefault();
+            glfwMakeContextCurrent(backup_current_context);
+        }
 
         audio.update();
         glfwSwapBuffers(window);
     }
-
-    ImGui_ImplOpenGL3_Shutdown();
-    ImGui_ImplGlfw_Shutdown();
-    ImGui::DestroyContext();
 }
 
 void Core::cleanup() {
