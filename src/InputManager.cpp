@@ -1,5 +1,5 @@
 #include "InputManager.hpp"
-#include <glfw3.h>
+#include <GLFW/glfw3.h>
 
 std::map<int, bool> InputManager::keyStates;
 

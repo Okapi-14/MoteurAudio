@@ -1,130 +1,373 @@
 #include "Core.hpp"
+#include "InputManager.hpp"
+
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
-#include "imgui_impl_opengl3.h"
-#include <iostream>
-#include <GL/gl.h>
+#include "imgui_impl_vulkan.h"
 
-Core* Core::instance = nullptr;
+#include <iostream>
+#include <iterator>
+#include <set>
+#include <stdexcept>
+
+namespace {
+constexpr uint32_t kMinImageCount = 2;
+
+void glfwKeyCallback(GLFWwindow*, int key, int, int action, int) {
+    InputManager::handleKeyEvents(key, action);
+}
+} // namespace
 
 bool Core::init(int width, int height, const char* title) {
-    if (!glfwInit()) return false;
-    instance = this;
+    if (!initWindow(width, height, title)) {
+        return false;
+    }
 
-    window = glfwCreateWindow(width, height, title, NULL, NULL);
-    if (!window) {
+    if (!initVulkan()) {
+        return false;
+    }
+
+    initImGui();
+    m_audioManager.init();
+    return true;
+}
+
+bool Core::initWindow(int width, int height, const char* title) {
+    if (!glfwInit()) {
+        std::cerr << "GLFW init failed.\n";
+        return false;
+    }
+
+    glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
+    m_window = glfwCreateWindow(width, height, title, nullptr, nullptr);
+    if (!m_window) {
+        std::cerr << "GLFW window creation failed.\n";
         glfwTerminate();
         return false;
     }
 
-    // --- ÉTAPE CRUCIALE POUR OPENGL ---
-    glfwMakeContextCurrent(window);
-    glfwSwapInterval(1); // Active la V-Sync pour éviter que le CPU ne chauffe à 100%
-    // ----------------------------------
-
-    glfwSetKeyCallback(window, key_callback);
-    audio.init();
-
-    // Initialisation ImGui (UNE SEULE FOIS ICI)
-    IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
-    ImGui_ImplGlfw_InitForOpenGL(window, true);
-    ImGui_ImplOpenGL3_Init("#version 130");
-
-    return true; // Ne pas oublier de retourner true à la fin !
+    glfwSetKeyCallback(m_window, glfwKeyCallback);
+    return true;
 }
 
-void Core::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
-    InputManager::handleKeyEvents(key, action);
+bool Core::initVulkan() {
+    return createInstance()
+        && createSurface()
+        && pickPhysicalDevice()
+        && createLogicalDevice()
+        && createSwapchain();
+}
+
+bool Core::createInstance() {
+    VkApplicationInfo appInfo{};
+    appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+    appInfo.pApplicationName = "MoteurAudio";
+    appInfo.applicationVersion = VK_MAKE_VERSION(0, 1, 0);
+    appInfo.pEngineName = "MoteurAudioEngine";
+    appInfo.engineVersion = VK_MAKE_VERSION(0, 1, 0);
+    appInfo.apiVersion = VK_API_VERSION_1_2;
+
+    uint32_t extensionCount = 0;
+    const char** glfwExtensions = glfwGetRequiredInstanceExtensions(&extensionCount);
+
+    VkInstanceCreateInfo createInfo{};
+    createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+    createInfo.pApplicationInfo = &appInfo;
+    createInfo.enabledExtensionCount = extensionCount;
+    createInfo.ppEnabledExtensionNames = glfwExtensions;
+
+    if (vkCreateInstance(&createInfo, nullptr, &m_instance) != VK_SUCCESS) {
+        std::cerr << "Vulkan instance creation failed.\n";
+        return false;
+    }
+
+    return true;
+}
+
+bool Core::createSurface() {
+    if (glfwCreateWindowSurface(m_instance, m_window, nullptr, &m_surface) != VK_SUCCESS) {
+        std::cerr << "Surface creation failed.\n";
+        return false;
+    }
+
+    return true;
+}
+
+Core::QueueFamilyIndices Core::findQueueFamilies(VkPhysicalDevice device) const {
+    QueueFamilyIndices indices;
+
+    uint32_t queueFamilyCount = 0;
+    vkGetPhysicalDeviceQueueFamilyProperties(device, &queueFamilyCount, nullptr);
+    std::vector<VkQueueFamilyProperties> queueFamilies(queueFamilyCount);
+    vkGetPhysicalDeviceQueueFamilyProperties(device, &queueFamilyCount, queueFamilies.data());
+
+    for (uint32_t i = 0; i < queueFamilyCount; ++i) {
+        if ((queueFamilies[i].queueFlags & VK_QUEUE_GRAPHICS_BIT) != 0) {
+            indices.graphicsFamily = i;
+        }
+
+        VkBool32 presentSupport = VK_FALSE;
+        vkGetPhysicalDeviceSurfaceSupportKHR(device, i, m_surface, &presentSupport);
+        if (presentSupport == VK_TRUE) {
+            indices.presentFamily = i;
+        }
+
+        if (indices.isComplete()) {
+            break;
+        }
+    }
+
+    return indices;
+}
+
+bool Core::isDeviceSuitable(VkPhysicalDevice device) const {
+    return findQueueFamilies(device).isComplete();
+}
+
+bool Core::pickPhysicalDevice() {
+    uint32_t deviceCount = 0;
+    vkEnumeratePhysicalDevices(m_instance, &deviceCount, nullptr);
+    if (deviceCount == 0) {
+        std::cerr << "No Vulkan-capable GPU found.\n";
+        return false;
+    }
+
+    std::vector<VkPhysicalDevice> devices(deviceCount);
+    vkEnumeratePhysicalDevices(m_instance, &deviceCount, devices.data());
+
+    for (const auto& device : devices) {
+        if (isDeviceSuitable(device)) {
+            m_physicalDevice = device;
+            return true;
+        }
+    }
+
+    std::cerr << "No suitable physical device found.\n";
+    return false;
+}
+
+bool Core::createLogicalDevice() {
+    QueueFamilyIndices indices = findQueueFamilies(m_physicalDevice);
+    std::set<uint32_t> uniqueQueueFamilies = {
+        indices.graphicsFamily.value(),
+        indices.presentFamily.value()
+    };
+
+    const float queuePriority = 1.0f;
+    std::vector<VkDeviceQueueCreateInfo> queueCreateInfos;
+
+    for (uint32_t familyIndex : uniqueQueueFamilies) {
+        VkDeviceQueueCreateInfo queueCreateInfo{};
+        queueCreateInfo.sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO;
+        queueCreateInfo.queueFamilyIndex = familyIndex;
+        queueCreateInfo.queueCount = 1;
+        queueCreateInfo.pQueuePriorities = &queuePriority;
+        queueCreateInfos.push_back(queueCreateInfo);
+    }
+
+    const std::vector<const char*> deviceExtensions = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
+
+    VkDeviceCreateInfo createInfo{};
+    createInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
+    createInfo.queueCreateInfoCount = static_cast<uint32_t>(queueCreateInfos.size());
+    createInfo.pQueueCreateInfos = queueCreateInfos.data();
+    createInfo.enabledExtensionCount = static_cast<uint32_t>(deviceExtensions.size());
+    createInfo.ppEnabledExtensionNames = deviceExtensions.data();
+
+    if (vkCreateDevice(m_physicalDevice, &createInfo, nullptr, &m_device) != VK_SUCCESS) {
+        std::cerr << "Logical device creation failed.\n";
+        return false;
+    }
+
+    vkGetDeviceQueue(m_device, indices.graphicsFamily.value(), 0, &m_graphicsQueue);
+    vkGetDeviceQueue(m_device, indices.presentFamily.value(), 0, &m_presentQueue);
+    return true;
+}
+
+bool Core::createSwapchain() {
+    VkSurfaceCapabilitiesKHR capabilities{};
+    vkGetPhysicalDeviceSurfaceCapabilitiesKHR(m_physicalDevice, m_surface, &capabilities);
+
+    m_swapchainExtent = capabilities.currentExtent;
+    if (m_swapchainExtent.width == UINT32_MAX) {
+        m_swapchainExtent.width = 1280;
+        m_swapchainExtent.height = 720;
+    }
+
+    uint32_t imageCount = capabilities.minImageCount + 1;
+    if (capabilities.maxImageCount > 0 && imageCount > capabilities.maxImageCount) {
+        imageCount = capabilities.maxImageCount;
+    }
+
+    VkSwapchainCreateInfoKHR createInfo{};
+    createInfo.sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR;
+    createInfo.surface = m_surface;
+    createInfo.minImageCount = imageCount;
+    createInfo.imageFormat = VK_FORMAT_B8G8R8A8_UNORM;
+    createInfo.imageColorSpace = VK_COLOR_SPACE_SRGB_NONLINEAR_KHR;
+    createInfo.imageExtent = m_swapchainExtent;
+    createInfo.imageArrayLayers = 1;
+    createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+
+    QueueFamilyIndices indices = findQueueFamilies(m_physicalDevice);
+    uint32_t queueFamilyIndices[] = {indices.graphicsFamily.value(), indices.presentFamily.value()};
+
+    if (indices.graphicsFamily != indices.presentFamily) {
+        createInfo.imageSharingMode = VK_SHARING_MODE_CONCURRENT;
+        createInfo.queueFamilyIndexCount = 2;
+        createInfo.pQueueFamilyIndices = queueFamilyIndices;
+    } else {
+        createInfo.imageSharingMode = VK_SHARING_MODE_EXCLUSIVE;
+    }
+
+    createInfo.preTransform = capabilities.currentTransform;
+    createInfo.compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
+    createInfo.presentMode = VK_PRESENT_MODE_FIFO_KHR;
+    createInfo.clipped = VK_TRUE;
+
+    if (vkCreateSwapchainKHR(m_device, &createInfo, nullptr, &m_swapchain) != VK_SUCCESS) {
+        std::cerr << "Swapchain creation failed.\n";
+        return false;
+    }
+
+    uint32_t swapchainImageCount = 0;
+    vkGetSwapchainImagesKHR(m_device, m_swapchain, &swapchainImageCount, nullptr);
+    m_swapchainImages.resize(swapchainImageCount);
+    vkGetSwapchainImagesKHR(m_device, m_swapchain, &swapchainImageCount, m_swapchainImages.data());
+    m_swapchainImageFormat = createInfo.imageFormat;
+
+    return true;
+}
+
+void Core::setupImGuiVulkan() {
+    VkDescriptorPoolSize poolSizes[] = {
+        {VK_DESCRIPTOR_TYPE_SAMPLER, 1000},
+        {VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1000},
+        {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1000},
+        {VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 1000},
+        {VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER, 1000},
+        {VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER, 1000},
+        {VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1000},
+        {VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1000},
+        {VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, 1000},
+        {VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC, 1000},
+        {VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT, 1000}
+    };
+
+    VkDescriptorPoolCreateInfo poolInfo{};
+    poolInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
+    poolInfo.flags = VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT;
+    poolInfo.maxSets = 1000 * static_cast<uint32_t>(std::size(poolSizes));
+    poolInfo.poolSizeCount = static_cast<uint32_t>(std::size(poolSizes));
+    poolInfo.pPoolSizes = poolSizes;
+
+    if (vkCreateDescriptorPool(m_device, &poolInfo, nullptr, &m_imguiDescriptorPool) != VK_SUCCESS) {
+        throw std::runtime_error("ImGui descriptor pool creation failed");
+    }
+}
+
+void Core::initImGui() {
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+
+    ImGui_ImplGlfw_InitForVulkan(m_window, true);
+    setupImGuiVulkan();
+
+    ImGui_ImplVulkan_InitInfo initInfo{};
+    initInfo.Instance = m_instance;
+    initInfo.PhysicalDevice = m_physicalDevice;
+    initInfo.Device = m_device;
+    initInfo.QueueFamily = findQueueFamilies(m_physicalDevice).graphicsFamily.value();
+    initInfo.Queue = m_graphicsQueue;
+    initInfo.DescriptorPool = m_imguiDescriptorPool;
+    initInfo.MinImageCount = kMinImageCount;
+    initInfo.ImageCount = static_cast<uint32_t>(m_swapchainImages.size());
+    initInfo.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
+
+    // RenderPass/Command buffers are created in the next rendering milestone.
+    ImGui_ImplVulkan_Init(&initInfo, VK_NULL_HANDLE);
+}
+
+void Core::beginFrame() {
+    ImGui_ImplVulkan_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
+}
+
+void Core::renderEditorUI() {
+    ImGui::DockSpaceOverViewport(0, ImGui::GetMainViewport());
+
+    ImGui::Begin("Audio");
+    if (ImGui::SliderFloat("Master Volume", &m_masterVolume, 0.0f, 1.0f)) {
+        m_audioManager.setMasterVolume(m_masterVolume);
+    }
+    if (ImGui::Button("Play test sound")) {
+        m_audioManager.play2DSound("assets/sounds/test.mp3");
+    }
+    ImGui::End();
+}
+
+void Core::endFrame() {
+    ImGui::Render();
+    m_audioManager.update();
 }
 
 void Core::run() {
-    // 1. Activer le Docking dans les options (à faire une seule fois, ici ou dans init)
-    ImGuiIO& io = ImGui::GetIO();
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable; // Optionnel : permet de sortir les fenêtres de l'appli
-
-    float vol = 1.0f;
-
-    while (!glfwWindowShouldClose(window)) {
+    while (!glfwWindowShouldClose(m_window)) {
         glfwPollEvents();
-
-        // --- NOUVELLE FRAME ---
-        ImGui_ImplOpenGL3_NewFrame();
-        ImGui_ImplGlfw_NewFrame();
-        ImGui::NewFrame();
-
-        // 2. Création du DockSpace qui couvre toute la fenêtre GLFW
-            audio.play2DSound("assets/sounds/test.mp3");
-    ImGui_ImplOpenGL3_Shutdown();
-    ImGui_ImplGlfw_Shutdown();
-    ImGui::DestroyContext();
-
-    if (window) {
-        glfwDestroyWindow(window);
-        window = nullptr;
+        beginFrame();
+        renderEditorUI();
+        endFrame();
     }
 
-        // 3. Barre de Menu (Style Unreal)
-        if (ImGui::BeginMainMenuBar()) {
-            if (ImGui::BeginMenu("File")) {
-                if (ImGui::MenuItem("Exit")) glfwSetWindowShouldClose(window, true);
-                ImGui::EndMenu();
-            }
-            if (ImGui::BeginMenu("Window")) {
-                ImGui::MenuItem("Audio Control", NULL, true);
-                ImGui::MenuItem("World Outliner", NULL, true);
-                ImGui::EndMenu();
-            }
-            ImGui::EndMainMenuBar();
-        }
+    vkDeviceWaitIdle(m_device);
+}
 
-        // 4. Fenêtre "Details" (Ancrable)
-        ImGui::Begin("Details");
-        ImGui::Text("Audio Settings");
-        ImGui::Separator();
-        if (ImGui::SliderFloat("Master Volume", &vol, 0.0f, 1.0f)) {
-            audio.setMasterVolume(vol);
-        }
-        if (ImGui::Button("Play Test Sound", ImVec2(ImGui::GetContentRegionAvail().x, 30))) {
-            audio.play2DSound("assets/sounds/test.wav");
-        }
-        ImGui::End();
-
-        // 5. Fenêtre "World Outliner" (Ancrable)
-        ImGui::Begin("World Outliner");
-        if (ImGui::TreeNode("Scene")) {
-            ImGui::BulletText("Main Camera");
-            ImGui::BulletText("Directional Light");
-            ImGui::TreePop();
-        }
-        ImGui::End();
-
-        // --- RENDU ---
-        ImGui::Render();
-
-        int display_w, display_h;
-        glfwGetFramebufferSize(window, &display_w, &display_h);
-        glViewport(0, 0, display_w, display_h);
-        glClearColor(0.06f, 0.06f, 0.06f, 1.0f); // Très sombre comme Unreal
-        glClear(GL_COLOR_BUFFER_BIT);
-
-        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-
-        // Nécessaire si ViewportsEnable est actif (permet de bouger les fenêtres hors de la zone principale)
-        if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
-            GLFWwindow* backup_current_context = glfwGetCurrentContext();
-            ImGui::UpdatePlatformWindows();
-            ImGui::RenderPlatformWindowsDefault();
-            glfwMakeContextCurrent(backup_current_context);
-        }
-
-        audio.update();
-        glfwSwapBuffers(window);
+void Core::cleanupSwapchain() {
+    if (m_swapchain != VK_NULL_HANDLE) {
+        vkDestroySwapchainKHR(m_device, m_swapchain, nullptr);
+        m_swapchain = VK_NULL_HANDLE;
     }
+    m_swapchainImages.clear();
 }
 
 void Core::cleanup() {
-    glfwDestroyWindow(window);
+    if (m_device != VK_NULL_HANDLE) {
+        vkDeviceWaitIdle(m_device);
+    }
+
+    ImGui_ImplVulkan_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
+
+    if (m_imguiDescriptorPool != VK_NULL_HANDLE) {
+        vkDestroyDescriptorPool(m_device, m_imguiDescriptorPool, nullptr);
+        m_imguiDescriptorPool = VK_NULL_HANDLE;
+    }
+
+    cleanupSwapchain();
+
+    if (m_device != VK_NULL_HANDLE) {
+        vkDestroyDevice(m_device, nullptr);
+        m_device = VK_NULL_HANDLE;
+    }
+
+    if (m_surface != VK_NULL_HANDLE) {
+        vkDestroySurfaceKHR(m_instance, m_surface, nullptr);
+        m_surface = VK_NULL_HANDLE;
+    }
+
+    if (m_instance != VK_NULL_HANDLE) {
+        vkDestroyInstance(m_instance, nullptr);
+        m_instance = VK_NULL_HANDLE;
+    }
+
+    if (m_window != nullptr) {
+        glfwDestroyWindow(m_window);
+        m_window = nullptr;
+    }
+
     glfwTerminate();
 }
