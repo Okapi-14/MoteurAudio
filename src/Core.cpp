@@ -12,11 +12,14 @@ bool Core::init(int width, int height, const char* title) {
     instance = this;
 
     window = glfwCreateWindow(width, height, title, NULL, NULL);
-    if (!window) return false;
+    if (!window) {
+        glfwTerminate();
+        return false;
+    }
 
-    // --- ÉTAPE CRUCIALE POUR OPENGL ---
+    // --- Ã‰TAPE CRUCIALE POUR OPENGL ---
     glfwMakeContextCurrent(window);
-    glfwSwapInterval(1); // Active la V-Sync pour éviter que le CPU ne chauffe à 100%
+    glfwSwapInterval(1); // Active la V-Sync pour Ã©viter que le CPU ne chauffe Ã  100%
     // ----------------------------------
 
     glfwSetKeyCallback(window, key_callback);
@@ -28,7 +31,7 @@ bool Core::init(int width, int height, const char* title) {
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 130");
 
-    return true; // Ne pas oublier de retourner true à la fin !
+    return true; // Ne pas oublier de retourner true Ã  la fin !
 }
 
 void Core::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods) {
@@ -36,10 +39,10 @@ void Core::key_callback(GLFWwindow* window, int key, int scancode, int action, i
 }
 
 void Core::run() {
-    // 1. Activer le Docking dans les options (à faire une seule fois, ici ou dans init)
+    // 1. Activer le Docking dans les options (Ã  faire une seule fois, ici ou dans init)
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable; // Optionnel : permet de sortir les fenêtres de l'appli
+    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable; // Optionnel : permet de sortir les fenÃªtres de l'appli
 
     float vol = 1.0f;
 
@@ -51,9 +54,16 @@ void Core::run() {
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        // 2. Création du DockSpace qui couvre toute la fenêtre GLFW
-        // Cette fonction crée automatiquement un "parent" pour toutes tes fenêtres
-        ImGui::DockSpaceOverViewport(0, ImGui::GetMainViewport());
+        // 2. CrÃ©ation du DockSpace qui couvre toute la fenÃªtre GLFW
+            audio.play2DSound("assets/sounds/test.mp3");
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
+
+    if (window) {
+        glfwDestroyWindow(window);
+        window = nullptr;
+    }
 
         // 3. Barre de Menu (Style Unreal)
         if (ImGui::BeginMainMenuBar()) {
@@ -69,7 +79,7 @@ void Core::run() {
             ImGui::EndMainMenuBar();
         }
 
-        // 4. Fenêtre "Details" (Ancrable)
+        // 4. FenÃªtre "Details" (Ancrable)
         ImGui::Begin("Details");
         ImGui::Text("Audio Settings");
         ImGui::Separator();
@@ -81,7 +91,7 @@ void Core::run() {
         }
         ImGui::End();
 
-        // 5. Fenêtre "World Outliner" (Ancrable)
+        // 5. FenÃªtre "World Outliner" (Ancrable)
         ImGui::Begin("World Outliner");
         if (ImGui::TreeNode("Scene")) {
             ImGui::BulletText("Main Camera");
@@ -96,12 +106,12 @@ void Core::run() {
         int display_w, display_h;
         glfwGetFramebufferSize(window, &display_w, &display_h);
         glViewport(0, 0, display_w, display_h);
-        glClearColor(0.06f, 0.06f, 0.06f, 1.0f); // Très sombre comme Unreal
+        glClearColor(0.06f, 0.06f, 0.06f, 1.0f); // TrÃ¨s sombre comme Unreal
         glClear(GL_COLOR_BUFFER_BIT);
 
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
-        // Nécessaire si ViewportsEnable est actif (permet de bouger les fenêtres hors de la zone principale)
+        // NÃ©cessaire si ViewportsEnable est actif (permet de bouger les fenÃªtres hors de la zone principale)
         if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
             GLFWwindow* backup_current_context = glfwGetCurrentContext();
             ImGui::UpdatePlatformWindows();

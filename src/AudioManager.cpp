@@ -5,27 +5,63 @@
 
 void AudioManager::init() {
     FMOD_RESULT result = FMOD::System_Create(&fmodSystem);
-    if (result != FMOD_OK) return;
+    if (result != FMOD_OK || !fmodSystem) {
+        std::cerr << "FMOD system creation failed: " << FMOD_ErrorString(result) << std::endl;
+        return;
+    }
 
     result = fmodSystem->init(512, FMOD_INIT_NORMAL, nullptr);
-    if (result == FMOD_OK) {
-        std::cout << "FMOD Initialise !" << std::endl;
+    if (result != FMOD_OK) {
+        std::cerr << "FMOD init failed: " << FMOD_ErrorString(result) << std::endl;
+        return;
     }
+
+    result = fmodSystem->getMasterChannelGroup(&masterGroup);
+    if (result != FMOD_OK) {
+        std::cerr << "FMOD master channel acquisition failed: " << FMOD_ErrorString(result) << std::endl;
+    }
+
+    std::cout << "FMOD initialized." << std::endl;
 }
 
 void AudioManager::setMasterVolume(float volume) {
-    FMOD::ChannelGroup* masterGroup;
-    if (fmodSystem->getMasterChannelGroup(&masterGroup) == FMOD_OK) {
-        masterGroup->setVolume(volume);
+    if (!masterGroup) {
+        return;
+    }
+
+    FMOD_RESULT result = masterGroup->setVolume(volume);
+    if (result != FMOD_OK) {
+        std::cerr << "Failed to set volume: " << FMOD_ErrorString(result) << std::endl;
     }
 }
 
 void AudioManager::play2DSound(const std::string& path) {
-    FMOD::Sound* sound;
-    fmodSystem->createSound(path.c_str(), FMOD_DEFAULT, nullptr, &sound);
-    fmodSystem->playSound(sound, nullptr, false, nullptr);
+    if (!fmodSystem) {
+        return;
+    }
+
+    FMOD::Sound* sound = nullptr;
+    FMOD_RESULT result = fmodSystem->createSound(path.c_str(), FMOD_DEFAULT, nullptr, &sound);
+    if (result != FMOD_OK || !sound) {
+        std::cerr << "Failed to load sound '" << path << "': " << FMOD_ErrorString(result) << std::endl;
+        return;
+    }
+
+    result = fmodSystem->playSound(sound, nullptr, false, nullptr);
+    if (result != FMOD_OK) {
+        std::cerr << "Failed to play sound: " << FMOD_ErrorString(result) << std::endl;
+    }
+
+    sound->release();
 }
 
 void AudioManager::update() {
-    fmodSystem->update();
+    if (!fmodSystem) {
+        return;
+    }
+
+    FMOD_RESULT result = fmodSystem->update();
+    if (result != FMOD_OK) {
+        std::cerr << "FMOD update failed: " << FMOD_ErrorString(result) << std::endl;
+    }
 }

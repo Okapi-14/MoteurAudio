@@ -6,6 +6,7 @@ namespace FMOD {
     class System;
     class Sound;
     class Channel;
+    class ChannelGroup;
 }
 
 class AudioManager {
@@ -19,4 +20,5 @@ public:
 
 private:
     FMOD::System* fmodSystem = nullptr;
+    FMOD::ChannelGroup* masterGroup = nullptr;
 };
