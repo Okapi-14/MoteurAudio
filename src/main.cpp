@@ -2,11 +2,12 @@
 
 int main() {
     Core core;
-
-    if (core.init(800, 600, "Moteur G5 - Vulkan Project")) {
-        core.run();
+    if (!core.init(1280, 720, "MoteurAudio - Vulkan")) {
+        core.cleanup();
+        return 1;
     }
 
+    core.run();
     core.cleanup();
     return 0;
 }

@@ -1,24 +1,24 @@
 #pragma once
+
 #include <string>
-#include <vector>
 
 namespace FMOD {
-    class System;
-    class Sound;
-    class Channel;
-    class ChannelGroup;
+class ChannelGroup;
+class System;
 }
 
 class AudioManager {
 public:
+    AudioManager() = default;
+    ~AudioManager();
 
     void init();
     void update();
 
-    void setMasterVolume(float volume);
     void play2DSound(const std::string& path);
+    void setMasterVolume(float vol);
 
 private:
-    FMOD::System* fmodSystem = nullptr;
-    FMOD::ChannelGroup* masterGroup = nullptr;
+    FMOD::System* m_system = nullptr;
+    FMOD::ChannelGroup* m_masterGroup = nullptr;
 };
