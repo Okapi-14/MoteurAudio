@@ -1,7 +1,9 @@
 #include "AudioManager.hpp"
+#include <iostream>
+
+#if MOTEUR_ENABLE_FMOD
 #include <fmod.hpp>
 #include <fmod_errors.h>
-#include <iostream>
 
 bool AudioManager::init() {
     FMOD_RESULT result = FMOD::System_Create(&fmodSystem);
@@ -83,3 +85,23 @@ void AudioManager::update() {
         std::cerr << "FMOD update failed: " << FMOD_ErrorString(result) << std::endl;
     }
 }
+
+#else
+
+bool AudioManager::init() {
+    std::cerr << "FMOD backend disabled at build time (MOTEUR_ENABLE_FMOD=0)." << std::endl;
+    initialized = false;
+    return false;
+}
+
+void AudioManager::shutdown() {
+    initialized = false;
+}
+
+void AudioManager::setMasterVolume(float /*volume*/) {}
+
+void AudioManager::play2DSound(const std::string& /*path*/) {}
+
+void AudioManager::update() {}
+
+#endif
