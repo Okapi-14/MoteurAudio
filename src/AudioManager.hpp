@@ -11,8 +11,8 @@ namespace FMOD {
 
 class AudioManager {
 public:
-
-    void init();
+    bool init();
+    void shutdown();
     void update();
 
     void setMasterVolume(float volume);
@@ -21,4 +21,5 @@ public:
 private:
     FMOD::System* fmodSystem = nullptr;
     FMOD::ChannelGroup* masterGroup = nullptr;
+    bool initialized = false;
 };
