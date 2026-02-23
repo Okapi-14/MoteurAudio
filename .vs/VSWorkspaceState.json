@@ -1,13 +1,13 @@
 {
-  "ExpandedNodes": [
-    "",
-    "\\src"
-  ],
-  "SelectedNode": "\\src\\main.cpp",
-  "PreviewInSolutionExplorer": false,
   "OutputFoldersPerTargetSystem": {
     "Local Machine": [
       "out\\build\\windows-default"
     ]
-  }
+  },
+  "ExpandedNodes": [
+    "",
+    "\\src"
+  ],
+  "SelectedNode": "\\CMakeLists.txt",
+  "PreviewInSolutionExplorer": false
 }
