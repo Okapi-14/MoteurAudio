@@ -6,8 +6,9 @@
   },
   "ExpandedNodes": [
     "",
-    "\\src"
+    "\\src",
+    "\\src\\Renderer"
   ],
-  "SelectedNode": "\\src\\AudioManager.cpp",
+  "SelectedNode": "\\src\\InputManager.cpp",
   "PreviewInSolutionExplorer": false
 }

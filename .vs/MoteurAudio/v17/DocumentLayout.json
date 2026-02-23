@@ -3,36 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\CMakeLists.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CMakeLists.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Core.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Core.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\InputManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Core.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\AudioManager.cpp||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Renderer\\RendererVulkan.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Renderer\\RendererVulkan.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\InputManager.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Core.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\AudioManager.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\InputManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Renderer\\RendererVulkan.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Renderer\\RendererVulkan.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\InputManager.hpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\CMakeLists.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CMakeLists.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\.gitignore.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -54,7 +62,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 288,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -70,55 +78,124 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "InputManager.cpp",
-              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.cpp",
-              "RelativeDocumentMoniker": "src\\InputManager.cpp",
-              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.cpp",
-              "RelativeToolTip": "src\\InputManager.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-02-10T12:22:13.195Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "main.cpp",
-              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp",
-              "RelativeDocumentMoniker": "src\\main.cpp",
-              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp",
-              "RelativeToolTip": "src\\main.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-02-09T15:09:12.255Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Core.hpp",
-              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.hpp",
-              "RelativeDocumentMoniker": "src\\Core.hpp",
-              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.hpp",
-              "RelativeToolTip": "src\\Core.hpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-02-11T13:48:34.702Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "Core.cpp",
               "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.cpp",
               "RelativeDocumentMoniker": "src\\Core.cpp",
               "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.cpp",
               "RelativeToolTip": "src\\Core.cpp",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAQwF4AAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-02-11T13:48:41.484Z"
+              "WhenOpened": "2026-02-11T13:48:41.484Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AudioManager.cpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp",
+              "RelativeDocumentMoniker": "src\\AudioManager.cpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp",
+              "RelativeToolTip": "src\\AudioManager.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-02-10T12:21:45.041Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp",
+              "RelativeDocumentMoniker": "src\\main.cpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp",
+              "RelativeToolTip": "src\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-02-09T15:09:12.255Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "InputManager.cpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.cpp",
+              "RelativeDocumentMoniker": "src\\InputManager.cpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.cpp",
+              "RelativeToolTip": "src\\InputManager.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-02-10T12:22:13.195Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RendererVulkan.cpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Renderer\\RendererVulkan.cpp",
+              "RelativeDocumentMoniker": "src\\Renderer\\RendererVulkan.cpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Renderer\\RendererVulkan.cpp",
+              "RelativeToolTip": "src\\Renderer\\RendererVulkan.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-02-23T14:27:58.405Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Core.hpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.hpp",
+              "RelativeDocumentMoniker": "src\\Core.hpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.hpp",
+              "RelativeToolTip": "src\\Core.hpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-02-11T13:48:34.702Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "InputManager.hpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.hpp",
+              "RelativeDocumentMoniker": "src\\InputManager.hpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.hpp",
+              "RelativeToolTip": "src\\InputManager.hpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-02-10T12:22:20.311Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AudioManager.hpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.hpp",
+              "RelativeDocumentMoniker": "src\\AudioManager.hpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.hpp",
+              "RelativeToolTip": "src\\AudioManager.hpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-02-10T12:22:05.326Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "RendererVulkan.hpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Renderer\\RendererVulkan.hpp",
+              "RelativeDocumentMoniker": "src\\Renderer\\RendererVulkan.hpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Renderer\\RendererVulkan.hpp",
+              "RelativeToolTip": "src\\Renderer\\RendererVulkan.hpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-02-23T14:27:07.772Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "CMakeLists.txt",
               "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\CMakeLists.txt",
               "RelativeDocumentMoniker": "CMakeLists.txt",
@@ -131,19 +208,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "InputManager.hpp",
-              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.hpp",
-              "RelativeDocumentMoniker": "src\\InputManager.hpp",
-              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\InputManager.hpp",
-              "RelativeToolTip": "src\\InputManager.hpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-02-10T12:22:20.311Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": ".gitignore.txt",
               "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\.gitignore.txt",
               "RelativeDocumentMoniker": ".gitignore.txt",
@@ -155,31 +220,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AudioManager.hpp",
-              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.hpp",
-              "RelativeDocumentMoniker": "src\\AudioManager.hpp",
-              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.hpp",
-              "RelativeToolTip": "src\\AudioManager.hpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-02-10T12:22:05.326Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "AudioManager.cpp",
-              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp",
-              "RelativeDocumentMoniker": "src\\AudioManager.cpp",
-              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp",
-              "RelativeToolTip": "src\\AudioManager.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-02-10T12:21:45.041Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "imgui_impl_glfw.cpp",
               "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\external\\imgui\\imgui_impl_glfw.cpp",
               "RelativeDocumentMoniker": "external\\imgui\\imgui_impl_glfw.cpp",
@@ -191,7 +232,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "imgui_impl_opengl3.cpp",
               "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\external\\imgui\\imgui_impl_opengl3.cpp",
               "RelativeDocumentMoniker": "external\\imgui\\imgui_impl_opengl3.cpp",
