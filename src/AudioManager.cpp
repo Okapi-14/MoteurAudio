@@ -3,17 +3,19 @@
 #include <fmod_errors.h>
 #include <iostream>
 
-void AudioManager::init() {
+bool AudioManager::init() {
     FMOD_RESULT result = FMOD::System_Create(&fmodSystem);
     if (result != FMOD_OK || !fmodSystem) {
         std::cerr << "FMOD system creation failed: " << FMOD_ErrorString(result) << std::endl;
-        return;
+        return false;
     }
 
     result = fmodSystem->init(512, FMOD_INIT_NORMAL, nullptr);
     if (result != FMOD_OK) {
         std::cerr << "FMOD init failed: " << FMOD_ErrorString(result) << std::endl;
-        return;
+        fmodSystem->release();
+        fmodSystem = nullptr;
+        return false;
     }
 
     result = fmodSystem->getMasterChannelGroup(&masterGroup);
@@ -21,7 +23,23 @@ void AudioManager::init() {
         std::cerr << "FMOD master channel acquisition failed: " << FMOD_ErrorString(result) << std::endl;
     }
 
+    initialized = true;
     std::cout << "FMOD initialized." << std::endl;
+    return true;
+}
+
+void AudioManager::shutdown() {
+    if (!fmodSystem) {
+        initialized = false;
+        masterGroup = nullptr;
+        return;
+    }
+
+    fmodSystem->close();
+    fmodSystem->release();
+    fmodSystem = nullptr;
+    masterGroup = nullptr;
+    initialized = false;
 }
 
 void AudioManager::setMasterVolume(float volume) {
@@ -56,7 +74,7 @@ void AudioManager::play2DSound(const std::string& path) {
 }
 
 void AudioManager::update() {
-    if (!fmodSystem) {
+    if (!initialized || !fmodSystem) {
         return;
     }
 

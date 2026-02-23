@@ -1,13 +1,17 @@
 #include "InputManager.hpp"
-#include <glfw3.h>
+#include <GLFW/glfw3.h>
 
 std::map<int, bool> InputManager::keyStates;
 
 void InputManager::handleKeyEvents(int key, int action) {
-    if (action == 1) {
+    if (key < 0) {
+        return;
+    }
+
+    if (action == GLFW_PRESS || action == GLFW_REPEAT) {
         keyStates[key] = true;
     }
-    else if (action == 0) {
+    else if (action == GLFW_RELEASE) {
         keyStates[key] = false;
     }
 }
