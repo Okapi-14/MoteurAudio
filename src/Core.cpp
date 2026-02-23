@@ -45,10 +45,6 @@ void Core::key_callback(GLFWwindow* /*window*/, int key, int /*scancode*/, int a
 }
 
 void Core::run() {
-    if (!window) {
-        return;
-    }
-
     float vol = 1.0f;
 
     while (!glfwWindowShouldClose(window)) {
