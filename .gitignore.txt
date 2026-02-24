@@ -1,12 +1,15 @@
 # Visual Studio
-.vs
-out
-build
-.user
-.sln
-.vcxproj
+.vs/
+out/
+build/
+bin/
+obj/
 
-# Fichiers temporaires CMake
-CMakeCache.txt
-CMakeFiles
-CMakeSettings.json
+# C++ compiled objects
+*.obj
+*.exe
+*.pdb
+*.ilk
+
+# User specific files
+*.user

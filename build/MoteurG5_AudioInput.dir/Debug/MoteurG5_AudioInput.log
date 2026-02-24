@@ -1,0 +1,20 @@
+﻿  Building Custom Rule C:/Users/acossardeaux/Documents/GitHub/MoteurAudio/CMakeLists.txt
+  main.cpp
+  AudioManager.cpp
+  InputManager.cpp
+  Core.cpp
+  imgui.cpp
+  imgui_draw.cpp
+  imgui_widgets.cpp
+  imgui_tables.cpp
+  imgui_demo.cpp
+  imgui_impl_glfw.cpp
+  RendererVulkan.cpp
+  imgui_impl_vulkan.cpp
+C:\Users\acossardeaux\Documents\GitHub\MoteurAudio\external\imgui\imgui_impl_vulkan.h(72,1): warning C4005: 'IMGUI_IMPL_VULKAN_HAS_DYNAMIC_RENDERING' : redéfinition de macro
+  (compiler le fichier source '../external/imgui/imgui_impl_vulkan.cpp')
+      C:\Users\acossardeaux\Documents\GitHub\MoteurAudio\external\imgui\imgui_impl_vulkan.h(72,1):
+      'IMGUI_IMPL_VULKAN_HAS_DYNAMIC_RENDERING' précédemment déclaré en ligne de commande
+  
+  Génération de code en cours...
+  MoteurG5_AudioInput.vcxproj -> C:\Users\acossardeaux\Documents\GitHub\MoteurAudio\build\Debug\MoteurG5_AudioInput.exe
