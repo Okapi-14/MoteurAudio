@@ -3,10 +3,13 @@
   "WorkspaceRootPath": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\build\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{36F9BB6E-4E97-3D3F-9083-3FFEAD5A2397}|MoteurG5_AudioInput.vcxproj|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{36F9BB6E-4E97-3D3F-9083-3FFEAD5A2397}|MoteurG5_AudioInput.vcxproj|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{36F9BB6E-4E97-3D3F-9083-3FFEAD5A2397}|MoteurG5_AudioInput.vcxproj|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\Core.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{36F9BB6E-4E97-3D3F-9083-3FFEAD5A2397}|MoteurG5_AudioInput.vcxproj|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{36F9BB6E-4E97-3D3F-9083-3FFEAD5A2397}|MoteurG5_AudioInput.vcxproj|C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\external\\imgui\\imgui.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
@@ -19,17 +22,42 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "main.cpp",
+              "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp",
+              "RelativeDocumentMoniker": "..\\src\\main.cpp",
+              "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\main.cpp",
+              "RelativeToolTip": "..\\src\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-02-25T13:24:48.13Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "AudioManager.cpp",
               "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp",
               "RelativeDocumentMoniker": "..\\src\\AudioManager.cpp",
               "ToolTip": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\src\\AudioManager.cpp",
               "RelativeToolTip": "..\\src\\AudioManager.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-02-24T13:24:27.421Z",
               "EditorCaption": ""
@@ -49,7 +77,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "imgui.cpp",
               "DocumentMoniker": "C:\\Users\\acossardeaux\\Documents\\GitHub\\MoteurAudio\\external\\imgui\\imgui.cpp",
               "RelativeDocumentMoniker": "..\\external\\imgui\\imgui.cpp",
@@ -57,20 +85,7 @@
               "RelativeToolTip": "..\\external\\imgui\\imgui.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-02-24T13:24:22.635Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+              "WhenOpened": "2026-02-24T13:24:22.635Z"
             }
           ]
         }
