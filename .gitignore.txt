@@ -1,12 +1,30 @@
-# Visual Studio
-.vs
-out
-build
-.user
-.sln
-.vcxproj
+# --- Dossiers de génération (Le plus important) ---
+build/
+.vs/
+out/
+bin/
+x64/
+GeneratedFiles/
 
-# Fichiers temporaires CMake
-CMakeCache.txt
-CMakeFiles
-CMakeSettings.json
+# --- Fichiers Visual Studio ---
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.db
+*.opendb
+*.VC.db
+*.pdb
+*.ilk
+*.idb
+
+# --- Fichiers de compilation ---
+*.obj
+*.exe
+*.lib
+*.dll
+*.exp
+*.res
+
+# --- FMOD & DLLs (si tu les copies dans build) ---
+*.dll

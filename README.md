@@ -6,18 +6,19 @@ Trying to configure/build on Linux/macOS fails by design.
 
 ## Run on Windows (Visual Studio)
 1. Install **Visual Studio 2022** with *Desktop development with C++*.
-2. Open a *x64 Native Tools Command Prompt for VS 2022*.
-3. Configure:
+2. Install the **Vulkan SDK** (so `find_package(Vulkan REQUIRED)` can locate Vulkan headers/libs).
+3. Open a *x64 Native Tools Command Prompt for VS 2022*.
+4. Configure:
    ```bat
    cmake -S . -B build -G "Visual Studio 17 2022" -A x64
    ```
-4. Build:
+5. Build:
    ```bat
    cmake --build build --config Debug
    ```
-5. Run:
+6. Run:
    ```bat
-   .\build\Debug\MoteurG5_AudioInput.exe
+   .\build\Debug\MoteurAudio.exe
    ```
 
 ## Notes

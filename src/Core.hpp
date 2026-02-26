@@ -2,8 +2,8 @@
 
 #include "AudioManager.hpp"
 
-#include <GLFW/glfw3.h>
-#include <vulkan/vulkan.h>
+#define GLFW_INCLUDE_VULKAN
+#include <glfw3.h>
 
 #include <optional>
 #include <vector>

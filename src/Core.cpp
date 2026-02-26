@@ -284,10 +284,11 @@ void Core::initImGui() {
     initInfo.DescriptorPool = m_imguiDescriptorPool;
     initInfo.MinImageCount = kMinImageCount;
     initInfo.ImageCount = static_cast<uint32_t>(m_swapchainImages.size());
-    initInfo.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
+    initInfo.PipelineInfoMain.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
+    initInfo.PipelineInfoMain.RenderPass = VK_NULL_HANDLE;
 
     // RenderPass/Command buffers are created in the next rendering milestone.
-    ImGui_ImplVulkan_Init(&initInfo, VK_NULL_HANDLE);
+    ImGui_ImplVulkan_Init(&initInfo);
 }
 
 void Core::beginFrame() {
