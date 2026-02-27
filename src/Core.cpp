@@ -49,7 +49,7 @@ void Core::renderUI() {
         m_audio.setMasterVolume(m_volume);
     }
     if (ImGui::Button("Play test.wav", ImVec2(150, 40))) {
-        m_audio.play2DSound("C:/Users/Antoine/Documents/GitHub/MoteurAudio/assets/sounds/test.mp3");
+        m_audio.play2DSound("./assets/sounds/test.mp3");
     }
     ImGui::End();
 

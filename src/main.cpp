@@ -2,7 +2,7 @@
 
 int main() {
     Core engine;
-    if (engine.init(1280, 720, "Moteur Audio G5 - Interface Unreal Style")) {
+    if (engine.init(1280, 720, "Fuji Engine")) {
         engine.run();
     }
     engine.cleanup();
