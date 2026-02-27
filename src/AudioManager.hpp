@@ -1,19 +1,17 @@
 #pragma once
-
 #include <string>
-
-namespace FMOD {
-class ChannelGroup;
-class System;
-}
+#include <fmod.hpp>
+#include <fmod_errors.h>
+#include <iostream>
 
 class AudioManager {
 public:
     AudioManager() = default;
     ~AudioManager();
 
-    void init();
+    bool init();
     void update();
+    void shutdown();
 
     void play2DSound(const std::string& path);
     void setMasterVolume(float vol);

@@ -1,13 +1,10 @@
 #include "Core.hpp"
 
 int main() {
-    Core core;
-    if (!core.init(1280, 720, "MoteurAudio - Vulkan")) {
-        core.cleanup();
-        return 1;
+    Core engine;
+    if (engine.init(1280, 720, "Moteur Audio G5 - Interface Unreal Style")) {
+        engine.run();
     }
-
-    core.run();
-    core.cleanup();
+    engine.cleanup();
     return 0;
 }

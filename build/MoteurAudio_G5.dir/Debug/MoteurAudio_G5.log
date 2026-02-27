@@ -1,0 +1,15 @@
+﻿  Building Custom Rule C:/Users/Antoine/Documents/GitHub/MoteurAudio/CMakeLists.txt
+  main.cpp
+  Core.cpp
+  AudioManager.cpp
+  InputManager.cpp
+  imgui.cpp
+  imgui_draw.cpp
+  imgui_widgets.cpp
+  imgui_tables.cpp
+  imgui_demo.cpp
+  imgui_impl_glfw.cpp
+  imgui_impl_opengl3.cpp
+  Génération de code en cours...
+LINK : warning LNK4098: conflit entre la bibliothèque par défaut 'MSVCRT' et les autres bibliothèques ; utilisez /NODEFAULTLIB:library
+  MoteurAudio_G5.vcxproj -> C:\Users\Antoine\Documents\GitHub\MoteurAudio\build\Debug\MoteurAudio_G5.exe

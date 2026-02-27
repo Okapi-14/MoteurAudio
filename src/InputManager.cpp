@@ -1,21 +1,12 @@
 #include "InputManager.hpp"
-#include <glfw3.h>
 
 std::map<int, bool> InputManager::keyStates;
 
 void InputManager::handleKeyEvents(int key, int action) {
-    if (action == 1) {
-        keyStates[key] = true;
-    }
-    else if (action == 0) {
-        keyStates[key] = false;
-    }
+    if (action == 1) keyStates[key] = true;      // Press
+    else if (action == 0) keyStates[key] = false; // Release
 }
 
 bool InputManager::isKeyPressed(int key) {
-    auto it = keyStates.find(key);
-    if (it != keyStates.end()) {
-        return it->second;
-    }
-    return false;
+    return keyStates[key];
 }
